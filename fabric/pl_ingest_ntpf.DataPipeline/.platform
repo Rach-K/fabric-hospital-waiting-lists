@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_ingest_ntpf"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "388b505b-a4b1-8f94-4779-5289deb2ff90"
+  }
+}
