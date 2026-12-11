@@ -121,3 +121,90 @@ print("All quality checks passed")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+band_lookup = spark.createDataFrame(list(BANDS.items()), ["wait_band", "wait_band_order"])
+
+silver = (
+    typed.unpivot(
+        ids=["snapshot_date", "list_type", "age_group", "hospital_name",
+             "is_small_volume_group", "source_file"],
+        values=list(BANDS),
+        variableColumnName="wait_band",
+        valueColumnName="patients_waiting",
+    )
+    .join(F.broadcast(band_lookup), on="wait_band", how="left")
+    .withColumn("loaded_at", F.current_timestamp())
+)
+
+KEY = ["snapshot_date", "list_type", "age_group", "hospital_name", "wait_band"]
+
+dupes = silver.groupBy(KEY).count().filter("count > 1").count()
+if dupes > 0:
+    raise ValueError(f"{dupes} duplicate keys found - stopping before writing")
+
+print(f"Silver rows ready: {silver.count()}")
+silver.show(8, truncate=False)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from delta.tables import DeltaTable
+
+if not spark.catalog.tableExists(SILVER_TABLE):
+    silver.write.format("delta").saveAsTable(SILVER_TABLE)
+    print(f"Created {SILVER_TABLE}")
+else:
+    match_rule = " AND ".join(f"t.{c} = s.{c}" for c in KEY)
+    (
+        DeltaTable.forName(spark, SILVER_TABLE).alias("t")
+        .merge(silver.alias("s"), match_rule)
+        .whenMatchedUpdateAll(condition="t.patients_waiting <> s.patients_waiting")
+        .whenNotMatchedInsertAll()
+        .execute()
+    )
+    print(f"Merged into {SILVER_TABLE}")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql(f"""
+    SELECT list_type,
+           COUNT(DISTINCT snapshot_date) AS months,
+           MIN(snapshot_date)            AS first_month,
+           MAX(snapshot_date)            AS last_month,
+           COUNT(*)                      AS rows
+    FROM {SILVER_TABLE}
+    GROUP BY list_type
+    ORDER BY list_type
+""").show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
