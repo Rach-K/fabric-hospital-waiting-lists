@@ -1,0 +1,56 @@
+table dim_wait_band
+	lineageTag: 653f34da-79d4-437c-8fa6-2b94d58f99f9
+	sourceLineageTag: [dbo].[dim_wait_band]
+
+	column wait_band_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 518a7df6-994e-4a58-9984-ad0fec4eabf8
+		sourceLineageTag: wait_band_key
+		summarizeBy: none
+		sourceColumn: wait_band_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column wait_band_name
+		dataType: string
+		lineageTag: 532a1961-fed1-45e0-b5f2-b4014a3fd2d2
+		sourceLineageTag: wait_band_name
+		summarizeBy: none
+		sourceColumn: wait_band_name
+		sortByColumn: wait_band_key
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column months_from
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d44205a-ae8d-4459-9e96-5790c944b6fb
+		sourceLineageTag: months_from
+		summarizeBy: none
+		sourceColumn: months_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column months_to
+		dataType: int64
+		formatString: 0
+		lineageTag: 6777b335-c2d3-4725-b670-009c09196ffe
+		sourceLineageTag: months_to
+		summarizeBy: none
+		sourceColumn: months_to
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_wait_band = entity
+		mode: directLake
+		source
+			entityName: dim_wait_band
+			schemaName: dbo
+			expressionSource: 'DirectLake - wh_waitinglists'
+

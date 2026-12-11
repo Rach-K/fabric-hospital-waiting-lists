@@ -1,0 +1,9 @@
+expression 'DirectLake - wh_waitinglists' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/57030083-7f87-4e2a-beb5-abb9353835f2/44a471c7-4bac-4c5e-9306-cf6e227de48a", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 5e06f075-fb53-4a79-a486-6297c4679ed9
+
+	annotation PBI_IncludeFutureArtifacts = False
+

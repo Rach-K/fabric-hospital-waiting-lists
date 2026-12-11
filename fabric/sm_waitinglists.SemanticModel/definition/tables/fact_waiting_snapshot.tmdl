@@ -1,0 +1,195 @@
+table fact_waiting_snapshot
+	lineageTag: f7c47e82-2b3a-4509-bbe0-3a35a9e7fdfa
+	sourceLineageTag: [dbo].[fact_waiting_snapshot]
+
+	measure 'Patients Waiting' =
+			
+			VAR LatestMonth =
+			    CALCULATE ( MAX ( fact_waiting_snapshot[month_key] ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_waiting_snapshot[patients_waiting] ),
+			        dim_month[month_key] = LatestMonth
+			    )
+		formatString: #,0
+		lineageTag: 3b3e876a-be4d-4f93-bb4a-bdc881a78542
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Waiting Over 12 Months' =
+			
+			CALCULATE (
+			    [Patients Waiting],
+			    dim_wait_band[months_from] >= 12
+			)
+		formatString: #,0.0
+		lineageTag: 286a6f15-f8b8-49a7-b6dc-0f34ad617d1b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure '% Waiting Over 12 Months' =
+			
+			DIVIDE ( [Waiting Over 12 Months], [Patients Waiting] )
+		lineageTag: 278ab0fc-4a5a-4e75-bbb6-819b70e0a0f5
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Patients Waiting Last Year' =
+			
+			VAR LatestMonth =
+			    CALCULATE ( MAX ( fact_waiting_snapshot[month_key] ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_waiting_snapshot[patients_waiting] ),
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[month_key] = LatestMonth - 100
+			    )
+		formatString: #,0
+		lineageTag: d0d84ade-8c98-4754-baea-a736f5ca4e25
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure '% Change vs Last Year' =
+			
+			DIVIDE ( [Change vs Last Year], [Patients Waiting Last Year] )
+		formatString: 0.0
+		lineageTag: ba731d64-c8a2-4617-9f66-f88a07da5e75
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Change vs Last Year' =
+			
+			[Patients Waiting] - [Patients Waiting Last Year]
+		formatString: #,0
+		lineageTag: ecf36438-5a8b-427d-b492-779230547ba0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Latest Month' =
+			
+			VAR LatestMonth =
+			    CALCULATE ( MAX ( fact_waiting_snapshot[month_key] ) )
+			RETURN
+			    LOOKUPVALUE ( dim_month[month_label], dim_month[month_key], LatestMonth )
+		lineageTag: 36482d8b-76f6-4333-9ed8-fa6f0e823301
+
+		changedProperty = Name
+
+	measure 'Data Last Loaded' =
+			
+			MAX ( fact_waiting_snapshot[loaded_at] )
+		formatString: General Date
+		lineageTag: 8b60809a-f4ed-4e3c-8f36-d0ed1736a775
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column month_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82a346da-705a-452b-a9aa-fbbed53bb158
+		sourceLineageTag: month_key
+		summarizeBy: none
+		sourceColumn: month_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4fae2719-afed-4bb4-89d1-91a3e838410d
+		sourceLineageTag: list_type_key
+		summarizeBy: none
+		sourceColumn: list_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column hospital_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 686c0fe1-840f-4194-b1b3-c7dd27c0e770
+		sourceLineageTag: hospital_key
+		summarizeBy: none
+		sourceColumn: hospital_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column wait_band_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a92fbd68-67e1-42de-a850-7d7ae677b0be
+		sourceLineageTag: wait_band_key
+		summarizeBy: none
+		sourceColumn: wait_band_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 471d101e-a525-4afc-9761-d60fade44bdd
+		sourceLineageTag: age_group
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column patients_waiting
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9acfca2e-f702-4d74-b8a6-c194dc8a04ae
+		sourceLineageTag: patients_waiting
+		summarizeBy: none
+		sourceColumn: patients_waiting
+
+		changedProperty = IsHidden
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column loaded_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 00ed9ee9-dbd2-4178-bbe6-4beeafd86e26
+		sourceLineageTag: loaded_at
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_waiting_snapshot = entity
+		mode: directLake
+		source
+			entityName: fact_waiting_snapshot
+			schemaName: dbo
+			expressionSource: 'DirectLake - wh_waitinglists'
+

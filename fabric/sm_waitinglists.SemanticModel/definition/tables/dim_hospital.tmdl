@@ -1,0 +1,43 @@
+table dim_hospital
+	lineageTag: 4b3e49c7-db6b-4013-9435-b325478f5c49
+	sourceLineageTag: [dbo].[dim_hospital]
+
+	column hospital_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b75382d7-0a1b-4986-9b74-c72cc2daf874
+		sourceLineageTag: hospital_key
+		summarizeBy: none
+		sourceColumn: hospital_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column hospital_name
+		dataType: string
+		lineageTag: 7b35cf64-a86f-4da6-8ffa-7fd0c522df87
+		sourceLineageTag: hospital_name
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_small_volume_group
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f138835-20d3-4350-8006-457b69654f24
+		sourceLineageTag: is_small_volume_group
+		summarizeBy: none
+		sourceColumn: is_small_volume_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_hospital = entity
+		mode: directLake
+		source
+			entityName: dim_hospital
+			schemaName: dbo
+			expressionSource: 'DirectLake - wh_waitinglists'
+

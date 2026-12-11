@@ -1,0 +1,16 @@
+relationship ba4a844a-e416-c861-0d65-c0fb82b7d173
+	fromColumn: fact_waiting_snapshot.month_key
+	toColumn: dim_month.month_key
+
+relationship 250d44da-a220-a067-7b7b-67ef6d3b3447
+	fromColumn: fact_waiting_snapshot.hospital_key
+	toColumn: dim_hospital.hospital_key
+
+relationship 5e05fc10-857f-8adb-71fe-aed00f865edf
+	fromColumn: fact_waiting_snapshot.wait_band_key
+	toColumn: dim_wait_band.wait_band_key
+
+relationship c9a1d0d3-6d41-51ce-5b69-eae3ff52e810
+	fromColumn: fact_waiting_snapshot.list_type_key
+	toColumn: dim_list_type.list_type_key
+

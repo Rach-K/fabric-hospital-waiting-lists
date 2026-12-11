@@ -1,0 +1,85 @@
+table dim_month
+	lineageTag: e65502a3-1e6b-492c-a8da-9316c25a2315
+	sourceLineageTag: [dbo].[dim_month]
+
+	column month_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9cf03cde-ec4e-453f-b3c2-8e219f98b76a
+		sourceLineageTag: month_key
+		summarizeBy: none
+		sourceColumn: month_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d43959a3-5f35-4af3-bbe2-4060076d2da3
+		sourceLineageTag: snapshot_date
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 22eea87d-c8c4-4093-bf08-397de026890e
+		sourceLineageTag: year_number
+		summarizeBy: none
+		sourceColumn: year_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e279e50-df07-4829-8217-44d4a193db49
+		sourceLineageTag: month_number
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 4aaaf021-42f3-4db2-ad36-3137bb16edee
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: dbd398d9-4ab2-4ca0-b195-32f106e11a0a
+		sourceLineageTag: month_label
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_key
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f52895a0-8dbc-4f51-88e8-8b837ae665f9
+		sourceLineageTag: quarter_number
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_month = entity
+		mode: directLake
+		source
+			entityName: dim_month
+			schemaName: dbo
+			expressionSource: 'DirectLake - wh_waitinglists'
+

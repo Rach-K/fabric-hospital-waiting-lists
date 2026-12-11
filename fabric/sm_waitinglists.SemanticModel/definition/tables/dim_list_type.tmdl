@@ -1,0 +1,51 @@
+table dim_list_type
+	lineageTag: 52484949-9695-41e1-86ec-1492a700caf3
+	sourceLineageTag: [dbo].[dim_list_type]
+
+	column list_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62e85e46-83f8-45ae-b68f-c5b0c515e863
+		sourceLineageTag: list_type_key
+		summarizeBy: none
+		sourceColumn: list_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_type_code
+		dataType: string
+		lineageTag: e8e89e0e-7d52-4b09-89ea-23751c4c1272
+		sourceLineageTag: list_type_code
+		summarizeBy: none
+		sourceColumn: list_type_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_type_name
+		dataType: string
+		lineageTag: 022df91a-7025-48f4-aabf-a3e510a65cdc
+		sourceLineageTag: list_type_name
+		summarizeBy: none
+		sourceColumn: list_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column waiting_for
+		dataType: string
+		lineageTag: 78e7b1ce-7014-4ea4-a1b3-cbeca2059c4c
+		sourceLineageTag: waiting_for
+		summarizeBy: none
+		sourceColumn: waiting_for
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_list_type = entity
+		mode: directLake
+		source
+			entityName: dim_list_type
+			schemaName: dbo
+			expressionSource: 'DirectLake - wh_waitinglists'
+

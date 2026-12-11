@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_waitinglists"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed66b1b6-7deb-9e85-4dd3-5f5d901e880b"
+  }
+}
