@@ -30,7 +30,7 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "66D"
+                "Value": "38D"
               }
             }
           }
